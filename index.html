@@ -1,0 +1,345 @@
+<script type="text/javascript">
+        var gk_isXlsx = false;
+        var gk_xlsxFileLookup = {};
+        var gk_fileData = {};
+        function filledCell(cell) {
+          return cell !== '' && cell != null;
+        }
+        function loadFileData(filename) {
+        if (gk_isXlsx && gk_xlsxFileLookup[filename]) {
+            try {
+                var workbook = XLSX.read(gk_fileData[filename], { type: 'base64' });
+                var firstSheetName = workbook.SheetNames[0];
+                var worksheet = workbook.Sheets[firstSheetName];
+
+                // Convert sheet to JSON to filter blank rows
+                var jsonData = XLSX.utils.sheet_to_json(worksheet, { header: 1, blankrows: false, defval: '' });
+                // Filter out blank rows (rows where all cells are empty, null, or undefined)
+                var filteredData = jsonData.filter(row => row.some(filledCell));
+
+                // Heuristic to find the header row by ignoring rows with fewer filled cells than the next row
+                var headerRowIndex = filteredData.findIndex((row, index) =>
+                  row.filter(filledCell).length >= filteredData[index + 1]?.filter(filledCell).length
+                );
+                // Fallback
+                if (headerRowIndex === -1 || headerRowIndex > 25) {
+                  headerRowIndex = 0;
+                }
+
+                // Convert filtered JSON back to CSV
+                var csv = XLSX.utils.aoa_to_sheet(filteredData.slice(headerRowIndex)); // Create a new sheet from filtered array of arrays
+                csv = XLSX.utils.sheet_to_csv(csv, { header: 1 });
+                return csv;
+            } catch (e) {
+                console.error(e);
+                return "";
+            }
+        }
+        return gk_fileData[filename] || "";
+        }
+        </script><!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Revolucione seu negócio com o eBook de Marketing Digital. Estratégias avançadas para maximizar vendas e engajamento.">
+    <meta name="keywords" content="marketing digital, eBook, estratégias de vendas, crescimento online, negócios digitais">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="eBook de Marketing Digital">
+    <meta property="og:description" content="Descubra como transformar suas vendas online com estratégias práticas e comprovadas. Adquira já o eBook!">
+    <meta property="og:type" content="website">
+    <title>Revolucione com o eBook de Marketing Digital</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700;900&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="background"></div>
+    <div class="background-overlay"></div>
+
+<section class="hero" id="home">
+        <div class="hero__bg">
+            <div class="hero__orb hero__orb--1"></div>
+            <div class="hero__orb hero__orb--2"></div>
+            <div class="hero__orb hero__orb--3"></div>
+            <div class="hero__noise"></div>
+            <div class="hero__particles" aria-hidden="true"></div>
+        </div>
+
+        <div class="hero__content">
+            <div class="glass glass--hero hero__grid">
+                <div class="hero__copy reveal reveal--up">
+                    <div class="hero__kicker">
+                        <span class="dot"></span>
+                        Marketing Digital • Estratégias Premium
+                    </div>
+                    <h1>Domine o Marketing Digital e Transforme Suas Vendas Online</h1>
+                    <p>
+                        Um eBook em PDF responsivo com estratégias práticas para atrair clientes, converter mais e escalar seu negócio com confiança.
+                    </p>
+
+                    <div class="hero__ctaRow reveal reveal--up" style="transition-delay:120ms">
+                        <button class="cta-button" onclick="window.location.href='#comprar'">Comprar Agora</button>
+                        <a class="hero__secondary" href="#faq">Ver dúvidas</a>
+                    </div>
+
+                    <div class="hero__proof reveal reveal--up" style="transition-delay:220ms">
+                        <div class="proof">
+                            <i class="fa-solid fa-bolt"></i>
+                            <div>
+                                <strong>Estratégias imediatas</strong>
+                                <span>para aplicar hoje</span>
+                            </div>
+                        </div>
+                        <div class="proof">
+                            <i class="fa-solid fa-shield-halved"></i>
+                            <div>
+                                <strong>Garantia de 7 dias</strong>
+                                <span>reembolso simples</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero__mockWrap reveal reveal--right" style="transition-delay:160ms">
+                    <div class="hero__mockParallax" id="heroMock">
+                        <div class="hero__mockGlow"></div>
+                        <div class="hero__mock">
+                            <img src="4962991417164762117.jpg" alt="Mockup do eBook de Marketing Digital" />
+                        </div>
+                    </div>
+                    <div class="hero__mockLabel">
+                        <i class="fa-solid fa-book"></i>
+                        Conteúdo para vender com clareza
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero__scrollHint" aria-hidden="true">
+            <span>Role para ver o que você vai ganhar</span>
+            <i class="fa-solid fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <main>
+        <section class="section section--split" id="por-que-existe">
+            <div class="container">
+                <div class="section__head reveal reveal--up">
+                    <h2>Por que este eBook existe?</h2>
+                    <p>Porque marketing não é teoria — é execução inteligente. Você vai sair com um plano claro para agir e medir resultados.</p>
+                </div>
+
+                <div class="split">
+                    <div class="glass glass--card split__col reveal reveal--left">
+                        <h3>O problema</h3>
+                        <ul class="bullets">
+                            <li><i class="fa-solid fa-circle-xmark"></i><span>Você tenta, mas não sabe o que priorizar.</span></li>
+                            <li><i class="fa-solid fa-circle-xmark"></i><span>As campanhas não convertem como deveriam.</span></li>
+                            <li><i class="fa-solid fa-circle-xmark"></i><span>Falta estrutura para escalar sem perder o controle.</span></li>
+                        </ul>
+                    </div>
+
+                    <div class="glass glass--card split__col reveal reveal--right">
+                        <h3>A solução</h3>
+                        <ul class="bullets">
+                            <li><i class="fa-solid fa-circle-check"></i><span>Frameworks práticos para atrair e converter.</span></li>
+                            <li><i class="fa-solid fa-circle-check"></i><span>Copy e estratégia para ganhar confiança rápido.</span></li>
+                            <li><i class="fa-solid fa-circle-check"></i><span>Roteiro para automatizar processos e acelerar vendas.</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="timeline">
+            <div class="container">
+                <div class="section__head reveal reveal--up">
+                    <h2>O caminho para vender mais (na prática)</h2>
+                    <p>Um fluxo simples — com profundidade — para transformar curiosos em compradores.</p>
+                </div>
+
+                <div class="timeline">
+                    <div class="timeline__line" aria-hidden="true"></div>
+                    <div class="timeline__item reveal reveal--left" style="--i:0">
+                        <div class="timeline__dot"></div>
+                        <div class="timeline__card glass glass--card">
+                            <h3>Atrair Clientes</h3>
+                            <p>Posicionamento e tráfego com foco em intenção.</p>
+                        </div>
+                    </div>
+                    <div class="timeline__item reveal reveal--right" style="--i:1">
+                        <div class="timeline__dot"></div>
+                        <div class="timeline__card glass glass--card">
+                            <h3>Converter Mais</h3>
+                            <p>Oferta, copy e ajustes para aumentar a taxa de conversão.</p>
+                        </div>
+                    </div>
+                    <div class="timeline__item reveal reveal--left" style="--i:2">
+                        <div class="timeline__dot"></div>
+                        <div class="timeline__card glass glass--card">
+                            <h3>Escalar Vendas</h3>
+                            <p>Processos e testes para crescer sem perder consistência.</p>
+                        </div>
+                    </div>
+                    <div class="timeline__item reveal reveal--right" style="--i:3">
+                        <div class="timeline__dot"></div>
+                        <div class="timeline__card glass glass--card">
+                            <h3>Criar Autoridade</h3>
+                            <p>Estratégias para ganhar confiança e ficar na mente do público.</p>
+                        </div>
+                    </div>
+                    <div class="timeline__item reveal reveal--left" style="--i:4">
+                        <div class="timeline__dot"></div>
+                        <div class="timeline__card glass glass--card">
+                            <h3>Automatizar Processos</h3>
+                            <p>Rotinas para manter vendas rodando no automático.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section--learn" id="o-que-vai-aprender">
+            <div class="container">
+                <div class="section__head reveal reveal--up">
+                    <h2>O que você vai aprender</h2>
+                    <p>Conteúdo com foco em execução — do início ao fechamento.</p>
+                </div>
+
+                <div class="learnGrid">
+                    <div class="learnCard glass glass--card reveal reveal--up" style="transition-delay:30ms"><i class="fa-solid fa-wand-magic-sparkles"></i><h3>Tráfego</h3><p>Como atrair pessoas certas com estratégia e clareza.</p></div>
+                    <div class="learnCard glass glass--card reveal reveal--up" style="transition-delay:90ms"><i class="fa-solid fa-diagram-project"></i><h3>Funis</h3><p>Estrutura para transformar interesse em compra.</p></div>
+                    <div class="learnCard glass glass--card reveal reveal--up" style="transition-delay:150ms"><i class="fa-solid fa-pen-nib"></i><h3>Copy</h3><p>Mensagens que reduzem objeções e aumentam conversão.</p></div>
+                    <div class="learnCard glass glass--card reveal reveal--up" style="transition-delay:210ms"><i class="fa-solid fa-chart-line"></i><h3>Vendas</h3><p>Rotina de melhoria contínua para escalar resultados.</p></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="depoimentos">
+            <div class="container">
+                <div class="section__head reveal reveal--up">
+                    <h2>Resultados percebidos</h2>
+                    <p>Depoimentos para você se sentir seguro antes de comprar.</p>
+                </div>
+
+                <div class="carousel" data-carousel>
+                    <div class="carousel__track" aria-live="off">
+                        <div class="carousel__card glass glass--card">
+                            <p class="quote">“O eBook me deu direção. Parei de testar no escuro.”</p>
+                            <div class="who"><strong>Mariana S.</strong><span>Iniciante → Aplicação rápida</span></div>
+                        </div>
+                        <div class="carousel__card glass glass--card">
+                            <p class="quote">“A copy ficou clara e minhas conversões melhoraram.”</p>
+                            <div class="who"><strong>Rafael M.</strong><span>Mais vendas com consistência</span></div>
+                        </div>
+                        <div class="carousel__card glass glass--card">
+                            <p class="quote">“Entendi como escalar sem bagunçar meu processo.”</p>
+                            <div class="who"><strong>Camila A.</strong><span>Escala com estrutura</span></div>
+                        </div>
+                        <div class="carousel__card glass glass--card">
+                            <p class="quote">“O que mais gostei foi ser prático. Dá vontade de aplicar.”</p>
+                            <div class="who"><strong>João P.</strong><span>Plano de execução</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="faq">
+            <div class="container">
+                <div class="section__head reveal reveal--up">
+                    <h2>FAQ</h2>
+                    <p>Tire as dúvidas mais comuns antes de adquirir.</p>
+                </div>
+
+                <div class="faq" data-faq>
+                    <div class="faq__item glass glass--card reveal reveal--up">
+                        <button class="faq__q" type="button" aria-expanded="false">
+                            <span>Qual é o formato do eBook?</span>
+                            <i class="fa-solid fa-plus"></i>
+                        </button>
+                        <div class="faq__a" role="region">
+                            <p>PDF responsivo, otimizado para todos os dispositivos. Você lê no celular, tablet e computador.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq__item glass glass--card reveal reveal--up" style="transition-delay:60ms">
+                        <button class="faq__q" type="button" aria-expanded="false">
+                            <span>Posso solicitar reembolso?</span>
+                            <i class="fa-solid fa-plus"></i>
+                        </button>
+                        <div class="faq__a" role="region">
+                            <p>Sim. Você pode solicitar reembolso em até 7 dias após a compra, garantindo sua satisfação.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq__item glass glass--card reveal reveal--up" style="transition-delay:120ms">
+                        <button class="faq__q" type="button" aria-expanded="false">
+                            <span>Quanto tempo leva para aplicar?</span>
+                            <i class="fa-solid fa-plus"></i>
+                        </button>
+                        <div class="faq__a" role="region">
+                            <p>Você pode começar a aplicar no mesmo dia. O eBook organiza etapas para reduzir tentativa e erro.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section--final" id="comprar">
+            <div class="ctaCine" aria-hidden="true">
+                <div class="ctaCine__book">
+                    <img src="4962991417164762117.jpg" alt="" />
+                </div>
+                <div class="ctaCine__particles"></div>
+            </div>
+
+            <div class="container">
+                <div class="finalCard glass glass--hero reveal reveal--up">
+                    <div class="finalCard__badge">
+                        <i class="fa-solid fa-gem"></i>
+                        Produto digital • Acesso imediato
+                    </div>
+
+                    <h2>Pronto para mudar seu negócio?</h2>
+                    <p class="finalCard__price">R$ 19,90</p>
+
+                    <div class="finalCard__actions reveal reveal--up" style="transition-delay:90ms">
+                        <button class="cta-button" onclick="window.location.href='https://pay.kiwify.com.br/TL8kM0m'">Comprar Agora</button>
+                        <a class="finalCard__link" href="#por-que-existe">Ver estrutura</a>
+                    </div>
+
+                    <div class="finalCard__fineprint">
+                        <i class="fa-solid fa-circle-check"></i>
+                        Você recebe o PDF responsivo na hora.
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+
+    <footer>
+        <div class="footer-content">
+            <div>
+                <a href="#home">Home</a>
+                <a href="#beneficios">Benefícios</a>
+                <a href="#faq">FAQ</a>
+                <a href="#comprar">Comprar</a>
+            </div>
+            <div class="social-icons">
+                <a href="https://www.tiktok.com/@visaoempreendedora77?_t=ZM-8w8AuMrv4tD&_r=1" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+            </div>
+            <p>© 2025 Todos os direitos reservados.</p>
+            <p>Entre em contato: grupodemarketing009@gmail.com</p>
+        </div>
+    </footer>
+
+    <div class="back-to-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
